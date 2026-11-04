@@ -74,9 +74,18 @@ to each subagent; a worker is not automatically assigned the cheapest tier.
   unless exact project authority grants otherwise.
 - Send compact evidence packets and explicit acceptance criteria rather than
   an entire conversation when sufficient.
-- Use one independent reviewer by default when risk requires review. Add a
-  second only for a genuinely separate named discipline, such as security plus
-  numerical-model validation.
+- Scale final review to what a mistake could hurt, and state the level in the
+  plan so the owner can change it:
+  - High (code that trades, moves money, deploys, migrates, or deletes): two
+    independent reviewers from different model families.
+  - Medium (shared checks, guards, multi-file code): one independent reviewer.
+    Add a second only for a genuinely separate named discipline, such as
+    security plus numerical-model validation.
+  - Low (records, generated pages, documents): no reviewer; the checks suffice.
+- Final review happens before merge or deploy, not after. Each reviewer is
+  read-only, receives the diff and what the tests cannot see, and does not see
+  the other reviewer's findings. The parent verifies each finding before it
+  reaches the owner.
 - Stop duplicate lanes when evidence converges.
 - Do not delegate `/save`, weekly or monthly review, retrospective synthesis,
   or pattern interpretation; the accountable parent owns those narratives.

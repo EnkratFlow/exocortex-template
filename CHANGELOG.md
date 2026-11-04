@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Orchestration
+- Scale final review to risk: two independent reviewers from different model families for high-risk work, one for medium, none for low, before merge or deploy.
+
 ## [4.0.0] - 2026-10-12
 
 Candidate only; publication and consumer installation are separate gates.
