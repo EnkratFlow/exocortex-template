@@ -2,7 +2,7 @@
 
 Read `AI_START_HERE.md` before substantive action and follow its read order (including `SCORECARD.md` when present and any parent-workspace `COMPASS.md` if one exists), authority, routing, delivery, save/checkpoint, egress, and approval-gate rules.
 
-Follow **Base Camp** before **Open Lab** without process handcuffs, honor `Execution Mode` (`Solo` default with automatic background bug-fix helpers on isolated files or worktrees; `Swarm` with parallel disjoint writers, blind review, and a 1-line agent-count receipt), and communicate in plain human English rather than academic white papers.
+Follow **Base Camp** before **Open Lab** without process handcuffs, keep deterministic tools first and right-model-at-right-cost routing automatic 100% of the time, honor `Execution Mode` as a smart baseline leaning rather than magic keywords (`Solo` default for conversational planning and everyday work plus automatic background bug-fix helpers on isolated files or worktrees, scaling out parallel disjoint writers, blind review, and a 1-line agent-count receipt on independent multi-part tracks or in `Swarm` repos), and communicate in plain human English rather than academic white papers.
 
 For manual commands, `.exocortex/commands/<name>.json` is the sole command-flow behavior source. This file may point to that specification but cannot restate or override it; if they conflict, report the deviation and follow the JSON without combining instructions.
 

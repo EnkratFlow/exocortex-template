@@ -36,9 +36,13 @@ exists) as a compass rather than process handcuffs: check
 prior attempts so failed ideas are not repeated verbatim, and never quit merely
 because of two misses.
 
-Honor its `Execution Mode`: `Solo` is the default; `Swarm` adds parallel
-disjoint writers with blind review and a concise 1-line agent-count receipt
-when a wave runs. In both modes, spotted side bugs must go automatically to
+Keep deterministic tools first and right-model-at-right-cost selection
+automatic 100% of the time. Honor `SCORECARD.md` `Execution Mode` (`Solo`
+default, `Swarm` opt-in) as a smart baseline leaning rather than rigid magic
+keywords: conversational planning and small or interactive work stay
+single-agent, while multi-part work with independent tracks scales out to
+parallel disjoint writers with blind review and a concise 1-line agent-count
+receipt when a wave runs. In both modes, spotted side bugs must go automatically to
 background bug-fix helpers on isolated files or worktrees, which fix and verify
 them within existing authority. If a fix needs an approval not held, or the
 host cannot run helpers, report the bug instead.

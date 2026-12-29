@@ -464,10 +464,15 @@ advertised price alone, and applies the same judgment to every subagent.
 Deterministic tools precede model work. Routine work proceeds without a route or
 ETA speech, and routine model choice is not a human approval gate.
 
-`SCORECARD.md` sets the `Execution Mode`. `Solo` is the default, with background
-helpers that fix side bugs on isolated files or worktrees. `Swarm` is opt-in,
-with parallel writers on separate files, blind review, and a 1-line
-agent count. Protocol-managed work items still bind one registered guarded
+`SCORECARD.md` sets `Execution Mode` as a smart baseline leaning rather than
+magic keywords (while deterministic tools first and right-model-at-right-cost
+selection stay automatic 100% of the time). `Solo` is the default for
+conversational planning and everyday work, with background helpers that fix side
+bugs on isolated files or worktrees and automatic parallel scale-out when an
+agreed multi-part plan has independent tracks. `Swarm` is opt-in for heavy
+multi-module or research repos, automatically running parallel writers on
+separate files, blind review, and a 1-line agent count once multi-part work is
+underway. Protocol-managed work items still bind one registered guarded
 writer per record. Add only independently useful lanes
 expected to improve time, total cost, context quality, or review quality. No
 vendor or named model is required. Escalate for risk, ambiguity, tool mismatch,

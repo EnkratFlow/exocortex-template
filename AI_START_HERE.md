@@ -129,9 +129,16 @@ local evidence, not cryptographic proof of a person's identity.
 
 Use the lifecycle and acceptance gates in `.exocortex/control/DELIVERY_WORKFLOW.md`.
 
-- Use deterministic tools before model work.
-- Honor `Execution Mode` from `SCORECARD.md`: `Solo` is the default and `Swarm`
-  is opt-in.
+- Keep deterministic tools before model work and right-model-at-right-cost
+  routing automatic 100% of the time so the owner never has to remind you about
+  cost or model choice.
+- Honor `Execution Mode` from `SCORECARD.md` (`Solo` default, `Swarm` opt-in)
+  as a smart baseline leaning rather than rigid magic keywords: conversational
+  planning and small or interactive tasks stay single-agent, while agreed
+  multi-part plans with independent tracks (or natural phrasing like "knock all
+  these out" or "run these in parallel") scale out parallel disjoint lanes
+  automatically, and natural phrasing like "keep it simple" or "walk through
+  this with me" stays single-agent.
 - In both modes, you must automatically delegate each spotted side bug to a
   background helper subagent to fix and verify on isolated files or isolated
   Git worktrees, without asking first. Stay within existing authority; if the
@@ -150,11 +157,13 @@ Use the lifecycle and acceptance gates in `.exocortex/control/DELIVERY_WORKFLOW.
 
 Follow `.exocortex/control/ORCHESTRATION.md`.
 
-Use parent judgment to choose the correct model for the complete job while
-keeping the expected cost of a correct outcome in mind. Make the same judgment
-for every subagent; never assign a cheaper tier merely because a task was
-delegated. Routine model selection needs no human approval. Skip pre-work route
-and ETA speeches and work within the accepted delivery scope.
+Use parent judgment automatically 100% of the time to run deterministic tools
+first and choose the correct model for the complete job while keeping the
+expected cost of a correct outcome in mind, without waiting for owner reminders
+about cost or model choice. Make the same judgment for every subagent; never
+assign a cheaper tier merely because a task was delegated. Routine model
+selection needs no human approval. Skip pre-work route and ETA speeches and
+work within the accepted delivery scope.
 
 Honor `Execution Mode` as described in section 4. Delegate a bounded,
 independently useful outcome expected to improve time, total cost, context

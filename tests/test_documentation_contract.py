@@ -338,6 +338,18 @@ for adapter in ("AGENTS.md", "CLAUDE.md", ".rules"):
 require_compact(
     ".exocortex/control/ORCHESTRATION.md",
     "`Solo` is the default when `SCORECARD.md` or `Execution Mode` is absent, unrecognized, or ambiguous.",
+    "automatic 100% of the time",
+    "smart baseline leaning rather than rigid magic keywords",
+)
+require_compact(
+    "AI_START_HERE.md",
+    "automatic 100% of the time",
+    "smart baseline leaning rather than rigid magic keywords",
+)
+require(
+    "init-project.sh",
+    "smart baseline leaning, not rigid magic keywords",
+    "automatic 100% of the time",
 )
 require_compact(
     ".exocortex/commands/orchestrate.json",

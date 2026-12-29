@@ -7,8 +7,11 @@ no catalog to refresh and nothing here expires.
 ## Normative policy
 
 Use the correct model for the job while keeping the expected cost of a correct
-outcome in mind. The accountable parent makes that judgment for itself and for
-every subagent. Routine model selection is not a human approval gate.
+outcome in mind, and run deterministic tools first before spending model work.
+Keep right-model-at-right-cost judgment and deterministic-tools-first discipline
+automatic 100% of the time across every mode so the owner never has to remind
+the AI about cost or model choice. The accountable parent makes that judgment
+for itself and for every subagent. Routine model selection is not a human approval gate.
 
 Choose a parent that can reliably understand authority, frame the complete
 bounded outcome, make risk decisions, integrate delegated results, and verify
@@ -32,15 +35,24 @@ parent-workspace `COMPASS.md` working-style guidance), following **Base Camp**
 before **Open Lab** without process handcuffs. `Solo` is the default when
 `SCORECARD.md` or `Execution Mode` is absent, unrecognized, or ambiguous.
 
-- `Execution Mode: Solo` (default for everyday, personal, UI, and game apps):
-  one main accountable parent works directly with the owner. Background
-  bug-fix helpers run as described below. Run full multi-agent swarms only when
-  the owner explicitly asks (for example, "swarm this").
-- `Execution Mode: Swarm` (opt-in for research labs and large multi-module
-  engines): quick single-file fixes stay solo. Multi-part builds, audits, and
-  research fronts automatically fan out parallel multi-writer lanes on strictly
-  disjoint files, paired with blind independent cross-review, unless the owner
-  says "solo this".
+Treat `Solo` vs. `Swarm` as a smart baseline leaning rather than rigid magic
+keywords the owner must memorize:
+
+- Shaping a plan or talking through tradeoffs together is naturally
+  conversational and single-agent in both modes. Small, single-file, or
+  interactive tasks (or any natural phrasing like "keep it simple" or "just
+  walk through this with me") stay single-agent.
+- `Execution Mode: Solo` (default baseline for everyday, personal, UI, and game
+  apps): one main accountable parent works directly with the owner, with
+  automatic background bug-fix helpers as described below. Once an agreed
+  multi-part plan has clear independent tracks (or the owner says in any
+  natural phrasing "knock all these out", "throw bots at it", or "run these in
+  parallel"), scale out parallel disjoint lanes automatically.
+- `Execution Mode: Swarm` (opt-in baseline for research labs and large
+  multi-module engines): keep conversational planning and quick or interactive
+  fixes single-agent, and automatically fan out parallel multi-writer lanes on
+  strictly disjoint files, paired with blind independent cross-review, whenever
+  multi-part builds, audits, or research fronts are ready to execute.
 
 In both modes, when the parent spots a side bug, it must automatically
 delegate it to a background helper subagent to fix and verify on isolated files

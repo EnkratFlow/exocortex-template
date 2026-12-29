@@ -204,9 +204,9 @@ _publish_if_missing(exocortex, name_path, ".project-name.tmp.",
 scorecard = f"""# {project_name} - Project Scorecard
 
 **Execution Mode:** Solo
-<!-- Execution Mode switch:
-  - Solo (default for everyday, personal, UI, or game apps): one main agent working directly with the owner, plus automatic background helper subagents allowed to fix spotted bugs on isolated files or worktrees. Full swarms run only when the owner says "swarm this".
-  - Swarm (opt-in for research labs and large multi-module engines): quick 1-file fixes stay solo, while multi-part builds and research fronts automatically fan out parallel writers on strictly disjoint files (using isolated worktrees when concurrent lanes change Git state) with independent cross-review unless the owner says "solo this". External host-installed swarm runners may power Swarm mode automatically when present on the machine.
+<!-- Execution Mode is a smart baseline leaning, not rigid magic keywords (deterministic tools first and right-model-at-right-cost routing stay automatic 100% of the time so you never have to remind the AI about cost or model choice):
+  - Solo (default baseline for everyday, personal, UI, or game apps): lean single-agent for conversational planning and everyday work, with automatic background helper subagents fixing spotted side bugs on isolated files or worktrees. Scale out parallel lanes automatically once a multi-part plan has clear independent tracks or the owner asks in any natural phrasing (for example, "knock all these out", "throw bots at it", "run these in parallel").
+  - Swarm (opt-in baseline for research labs and large multi-module engines): stay conversational while shaping a plan and keep small or interactive fixes single-agent (including whenever the owner says "keep it simple" or "walk through this with me"), then automatically fan out parallel writers on strictly disjoint files (using isolated worktrees when concurrent lanes change Git state) with blind independent cross-review on multi-part builds and research fronts. External host-installed swarm runners may power parallel waves automatically when present on the machine.
 -->
 
 This page keeps humans and AI coding partners pointed at the real goal in plain English. Use it as a compass, not process handcuffs: build a solid baseline first, experiment freely once it works, record what missed so you never repeat the exact same dead end twice, and fix side bugs in the background without derailing the main job.
