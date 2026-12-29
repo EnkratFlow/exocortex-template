@@ -44,13 +44,30 @@ class InitProjectWindowsTests(unittest.TestCase):
         project_name = self.root / ".exocortex" / ".project-name"
         self.assertEqual(project_name.read_bytes(), b"fixture-project\n")
         created = project_name.stat()
+        card = self.root / "SCORECARD.md"
+        content = card.read_bytes()
+        self.assertTrue(content.startswith(b"# fixture-project - Project Scorecard\n"))
+        self.assertIn(b"**Execution Mode:** Solo", content)
+        self.assertNotIn(b"\r", content)
+        modified = card.stat().st_mtime_ns
 
         second = self.initialize()
         self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
         self.assertEqual(project_name.read_bytes(), b"fixture-project\n")
         self.assertEqual(project_name.stat().st_mtime_ns, created.st_mtime_ns)
+        self.assertEqual(card.read_bytes(), content)
+        self.assertEqual(card.stat().st_mtime_ns, modified)
         self.assertEqual(handwritten.read_bytes(), b"Handwritten project notes.\n")
         self.assertEqual(handwritten.stat().st_mtime_ns, original.st_mtime_ns)
+
+    def test_preserves_custom_scorecard(self):
+        card = self.root / "SCORECARD.md"
+        card.write_bytes(b"Custom notes.\r\n")
+        modified = card.stat().st_mtime_ns
+        result = self.initialize()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(card.read_bytes(), b"Custom notes.\r\n")
+        self.assertEqual(card.stat().st_mtime_ns, modified)
 
     def test_faults_leave_no_partial_project_name(self):
         for fault in ("write", "file-fsync", "directory-fsync"):
@@ -61,6 +78,7 @@ class InitProjectWindowsTests(unittest.TestCase):
                     "injected test-only project-name " + fault + " failure",
                     result.stdout + result.stderr,
                 )
+                self.assertFalse(os.path.lexists(self.root / "SCORECARD.md"))
                 self.assertEqual(list((self.root / ".exocortex").iterdir()), [])
 
 

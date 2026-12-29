@@ -340,6 +340,7 @@
 0644  tests/test_publication_workflow.py
 0644  tests/test_release_awareness.py
 0755  tests/test_release_state.py
+0644  tests/test_scorecard_init.py
 0644  tests/test_selected_update_integration.py
 0644  tests/test_update_inventory.py
 0644  tests/test_update_selected.py

@@ -1,6 +1,6 @@
 {
   "schema_version": "public-v1",
   "kind": "exocortex_release_baseline",
-  "previous_published_tag": "v3.3.14",
-  "previous_published_commit": "1b35a4721f6e53727093b754a8d115c3cf99f964"
+  "previous_published_tag": "v4.0.0",
+  "previous_published_commit": "acef3756a3504b17be9a6bc6202f400e997a5e29"
 }

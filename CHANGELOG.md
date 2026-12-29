@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-29
+
+Candidate only; publication and consumer installation are separate gates.
+
+### Changed
+- Read `SCORECARD.md` when present, plus any parent-workspace `COMPASS.md` as working-style guidance that never overrides repository authority or command specifications.
+- Add `Base Camp` before `Open Lab` working guidance, and avoid repeating failed attempts verbatim.
+- Add project `Execution Mode`: `Solo` (default) with background bug-fix helpers on isolated files or worktrees, and opt-in `Swarm` with parallel disjoint writers, blind cross-review and a 1-line agent-count receipt. Protocol-managed work items still bind one guarded writer per record.
+- Remove the one-parent, no-delegate default and the pre-work route and ETA report. The stop-and-report rule for long checks and material scope or risk changes is unchanged.
+- Move the release baseline to `v4.0.0`.
+
 ## [4.0.0] - 2026-10-12
 
 Candidate only; publication and consumer installation are separate gates.

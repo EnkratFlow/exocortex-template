@@ -11,8 +11,9 @@ contract.
 - Default unknown or unregistered actors to read-only behavior.
 - Route work to the least-expensive available model capable of the complete
   bounded task and its risk.
-- Keep one accountable writer while parallel evidence and review lanes remain
-  read-only.
+- Keep one registered guarded writer per protocol-managed work item while
+  allowing automatic background bug-fix helpers and parallel disjoint writers
+  with blind review for ordinary work per SCORECARD.md Execution Mode.
 - Separate narrative memory, lifecycle checkpoints, handoffs, and outward
   actions.
 - Preserve project data during installation, update, and public-template
@@ -134,7 +135,10 @@ The routing sequence is:
    complete bounded task.
 5. Apply the same judgment to each subagent and delegate only independently
    useful evidence, implementation, or review slices.
-6. Keep one registered guarded writer; keep other lanes read-only.
+6. Keep one registered guarded writer per protocol-managed work item, while
+   honoring `SCORECARD.md` `Execution Mode` (`Solo` background bug-fix helpers
+   and `Swarm` strictly disjoint parallel writers with blind review) for
+   ordinary work.
 7. Escalate when risk, ambiguity, repeated failure, or material design judgment
    exceeds the selected role.
 8. Stop duplicate reviews when evidence converges.

@@ -79,12 +79,14 @@ does not perform local-delivery closeout, accept UAT, or release a writer.
 
 ## Multi-AI work
 
-Any capable AI can enter through the same contract. One parent owns integration
-and one registered writer mutates. Other models gather bounded evidence or
-review read-only. The parent chooses the best expected cost of a correct
-outcome and applies the same judgment to every subagent. It reports route and
-ETA for visibility without turning routine model selection into an approval
-gate.
+Any capable AI can enter through the same contract. One parent owns integration;
+protocol-managed work items bind one registered guarded writer per work-item
+record, while ordinary work follows `SCORECARD.md` `Execution Mode` (`Solo`
+default with automatic background bug-fix helpers on isolated files or
+worktrees; `Swarm` with parallel writers on strictly disjoint files, blind
+independent review, and a 1-line agent-count receipt). The parent chooses the
+best expected cost of a correct outcome, applies the same judgment to every
+subagent, and executes without pre-work route or ETA speeches.
 
 When maintained, fresh source, exact-surface availability, and measured
 evaluation evidence can support an optional formal route; advertised newness

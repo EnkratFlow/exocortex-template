@@ -1,6 +1,6 @@
 # Exocortex
 
-> Install or update from v4.0.0 only after its authenticated GitHub release
+> Install or update from v4.1.0 only after its authenticated GitHub release
 > exists. Do not substitute a branch checkout for that release.
 
 Exocortex is a project-local memory, delivery, and multi-AI entry protocol for
@@ -12,10 +12,10 @@ This template is public beta. Read `VERSION` for the packaged version.
 For changes in each version, see the detailed [Changelog](CHANGELOG.md), the
 plain-language [What's New](WHATSNEW.md), and published [GitHub Releases](https://github.com/EnkratFlow/exocortex-template/releases).
 
-> **Public releases are authenticity-gated.** Version 4.0.0 selects GitHub's
+> **Public releases are authenticity-gated.** Version 4.1.0 selects GitHub's
 > immutable-release attestation for the trust identity
 > `github.com/EnkratFlow/exocortex-template`. Before executing downloaded code,
-> require `gh release verify v4.0.0 -R github.com/EnkratFlow/exocortex-template`
+> require `gh release verify v4.1.0 -R github.com/EnkratFlow/exocortex-template`
 > to pass and
 > verify the downloaded `SHA256SUMS` release asset with
 > `gh release verify-asset`. Stop if the release is not immutable, either
@@ -26,10 +26,11 @@ as revoked and stop using it. The repository owner must remove the compromised
 release, permanently retire that tag name, and publish a corrected higher patch
 version. Never reuse the compromised version or tag.
 
-## What is included in 4.0
+## What is included in 4.x
 
-The 4.0 code is merged; an authenticated 4.0 release is still required before
-consumer installation or updates. The main additions are:
+4.1.0 is a candidate that adds optional project scorecards, `Solo` and `Swarm`
+execution modes, and leaner orchestration. An authenticated release is still
+required before consumer installation or updates. The 4.x line also includes:
 
 - Project and working-folder discovery with `/where` and `/updates`.
 - Revisioned task briefs and saves that retain their project and checkout context.
@@ -110,7 +111,7 @@ not confirm that your installed version is current.
 
 ### Requirements for the current release
 
-Exocortex v4.0.0 requires Git, Python 3.9+, Bash 3.2+ and GitHub CLI with
+Exocortex v4.1.0 requires Git, Python 3.9+, Bash 3.2+ and GitHub CLI with
 `release verify` and `release verify-asset`. Windows uses the Bash included in
 Git for Windows. See the [full prerequisites](.exocortex/docs/AI_INSTALLATION.md#local-prerequisites)
 for the accompanying command-line tools.
@@ -138,7 +139,7 @@ outside OneDrive or other cloud-synced folders.
    If a command is missing, install or update that tool through your
    organization's approved process.
 2. Follow the complete [PowerShell download and verification steps](.exocortex/docs/AI_INSTALLATION.md#windows-download-and-verification).
-   These authenticate v4.0.0, compare its manifest, and check its exact commit
+   These authenticate v4.1.0, compare its manifest, and check its exact commit
    before any downloaded script runs. Keep that PowerShell window open.
 3. Choose the [existing-project update preview](.exocortex/docs/AI_INSTALLATION.md#windows-existing-project-update)
    or [new-project installation](.exocortex/docs/AI_INSTALLATION.md#windows-new-project-installation).
@@ -161,7 +162,7 @@ before it executes any candidate-owned script.
 
 ```text
 Prepare a read-only Exocortex clean-install preflight for the repository I
-currently have open. Use only the official GitHub release v4.0.0 from
+currently have open. Use only the official GitHub release v4.1.0 from
 https://github.com/EnkratFlow/exocortex-template.
 
 Require GitHub CLI verification of the immutable release for the exact trust
@@ -192,12 +193,12 @@ external systems.
 ```text
 Prepare a read-only Exocortex safe-update preflight for the repository I
 currently have open. Update it from its installed version to the official
-GitHub release v4.0.0 from
+GitHub release v4.1.0 from
 https://github.com/EnkratFlow/exocortex-template.
 
 This existing repository and its project-local data are the target. Do not
 treat a fresh template clone or a bare Git snapshot that omits local data as a
-replacement. A temporary clone of v4.0.0 is the update source only. An approved
+replacement. A temporary clone of v4.1.0 is the update source only. An approved
 disposable rehearsal or isolated worktree is allowed, but it must preserve and
 verify the target's protected data. Require GitHub CLI verification of the
 immutable release for the exact trust identity
@@ -257,36 +258,36 @@ if the example paths already exist, choose new paths consistently in every block
 ```bash
 (
 set -eu
-gh release verify v4.0.0 -R github.com/EnkratFlow/exocortex-template
-mkdir -m 700 /tmp/exocortex-release-verify-v4.0.0
-gh release download v4.0.0 -R github.com/EnkratFlow/exocortex-template \
-  --pattern SHA256SUMS --dir /tmp/exocortex-release-verify-v4.0.0
-gh release verify-asset v4.0.0 \
-  /tmp/exocortex-release-verify-v4.0.0/SHA256SUMS \
+gh release verify v4.1.0 -R github.com/EnkratFlow/exocortex-template
+mkdir -m 700 /tmp/exocortex-release-verify-v4.1.0
+gh release download v4.1.0 -R github.com/EnkratFlow/exocortex-template \
+  --pattern SHA256SUMS --dir /tmp/exocortex-release-verify-v4.1.0
+gh release verify-asset v4.1.0 \
+  /tmp/exocortex-release-verify-v4.1.0/SHA256SUMS \
   -R github.com/EnkratFlow/exocortex-template
-git clone --depth 1 --branch v4.0.0 \
+git clone --depth 1 --branch v4.1.0 \
   https://github.com/EnkratFlow/exocortex-template.git \
-  /tmp/exocortex-template-v4.0.0
-cmp -s /tmp/exocortex-release-verify-v4.0.0/SHA256SUMS \
-  /tmp/exocortex-template-v4.0.0/SHA256SUMS
-git -C /tmp/exocortex-template-v4.0.0 rev-parse HEAD
+  /tmp/exocortex-template-v4.1.0
+cmp -s /tmp/exocortex-release-verify-v4.1.0/SHA256SUMS \
+  /tmp/exocortex-template-v4.1.0/SHA256SUMS
+git -C /tmp/exocortex-template-v4.1.0 rev-parse HEAD
 )
 ```
 
 On macOS:
 
 ```bash
-shasum -a 256 /tmp/exocortex-template-v4.0.0/SHA256SUMS
+shasum -a 256 /tmp/exocortex-template-v4.1.0/SHA256SUMS
 ```
 
 On Linux or inside WSL:
 
 ```bash
-sha256sum /tmp/exocortex-template-v4.0.0/SHA256SUMS
+sha256sum /tmp/exocortex-template-v4.1.0/SHA256SUMS
 ```
 
 Compare both outputs with the peeled commit and candidate digest in the
-v4.0.0 GitHub release notes. Stop if either differs. Do not substitute `main`,
+v4.1.0 GitHub release notes. Stop if either differs. Do not substitute `main`,
 `latest`, another checkout, or an unattested manifest. The immutable-release
 attestation and verified asset establish the selected repository identity; the
 peeled commit and digest checks establish exact byte consistency. Use the
@@ -302,12 +303,12 @@ the retained asset and exact tag clone:
 ```bash
 (
 set -eu
-gh release verify v4.0.0 -R github.com/EnkratFlow/exocortex-template
-gh release verify-asset v4.0.0 \
-  /tmp/exocortex-release-verify-v4.0.0/SHA256SUMS \
+gh release verify v4.1.0 -R github.com/EnkratFlow/exocortex-template
+gh release verify-asset v4.1.0 \
+  /tmp/exocortex-release-verify-v4.1.0/SHA256SUMS \
   -R github.com/EnkratFlow/exocortex-template
-cmp -s /tmp/exocortex-release-verify-v4.0.0/SHA256SUMS \
-  /tmp/exocortex-template-v4.0.0/SHA256SUMS
+cmp -s /tmp/exocortex-release-verify-v4.1.0/SHA256SUMS \
+  /tmp/exocortex-template-v4.1.0/SHA256SUMS
 )
 ```
 
@@ -324,9 +325,9 @@ The underlying installation command is:
 ```bash
 cd /path/to/approved-isolated-worktree
 HOME=<new-empty-owner-only-disposable-home> \
-EXOCORTEX_LOCAL_SOURCE=/tmp/exocortex-template-v4.0.0 \
+EXOCORTEX_LOCAL_SOURCE=/tmp/exocortex-template-v4.1.0 \
 EXOCORTEX_CANDIDATE_DIGEST=<sha256-computed-from-verified-release-asset> \
-  bash /tmp/exocortex-template-v4.0.0/install.sh "project-name"
+  bash /tmp/exocortex-template-v4.1.0/install.sh "project-name"
 ```
 
 ### 2B. Existing-repository update
@@ -338,8 +339,8 @@ fresh owner-only backup directory outside both the target and template first.
 ```bash
 cd /path/to/existing-project
 mkdir -m 700 /tmp/exocortex-restore
-bash /tmp/exocortex-template-v4.0.0/scripts/safe-update.sh \
-  --template /tmp/exocortex-template-v4.0.0 \
+bash /tmp/exocortex-template-v4.1.0/scripts/safe-update.sh \
+  --template /tmp/exocortex-template-v4.1.0 \
   --candidate-digest <sha256-computed-from-verified-release-asset> \
   --backup-dir /tmp/exocortex-restore \
   --dry-run
@@ -459,13 +460,15 @@ Nothing flows out automatically.
 
 The parent model owns integration and gate decisions. It selects the correct
 model for the complete task using the expected cost of a correct outcome, not
-advertised price alone, and applies the same judgment to every subagent. One
-registered guarded writer holds the mutation lane; parallel workers are
-read-only unless exact project authority says otherwise. Deterministic tools
-precede model work. The parent reports its route, reason, and ETA for
-visibility; routine model choice is not a human approval gate.
+advertised price alone, and applies the same judgment to every subagent.
+Deterministic tools precede model work. Routine work proceeds without a route or
+ETA speech, and routine model choice is not a human approval gate.
 
-One parent and no delegate is the default. Add only independently useful lanes
+`SCORECARD.md` sets the `Execution Mode`. `Solo` is the default, with background
+helpers that fix side bugs on isolated files or worktrees. `Swarm` is opt-in,
+with parallel writers on separate files, blind review, and a 1-line
+agent count. Protocol-managed work items still bind one registered guarded
+writer per record. Add only independently useful lanes
 expected to improve time, total cost, context quality, or review quality. No
 vendor or named model is required. Escalate for risk, ambiguity, tool mismatch,
 weak verification, or repeated failure rather than permanently starting at
@@ -617,7 +620,7 @@ independently prove repository-owner authenticity when the repository, tag,
 release notes, and digest share one trust domain. Public installation must stop
 unless the release also carries the owner-selected signature or attestation
 evidence and the operator verifies it against its documented trust identity.
-Version 4.0.0 selects GitHub's immutable-release attestation for
+Version 4.1.0 selects GitHub's immutable-release attestation for
 `github.com/EnkratFlow/exocortex-template` and publishes `SHA256SUMS` as an
 attested release asset. Verify both with `gh release verify` and
 `gh release verify-asset`; an absent, mutable, mismatched, or unverifiable

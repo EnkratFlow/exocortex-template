@@ -16,15 +16,49 @@ the final evidence. The cheapest advertised model is not cost-effective if it
 needs repeated steering or produces weak verification; the strongest model is
 not cost-effective when a lower-cost model can close the same evidence loop.
 
-Before a substantial phase, announce the parent, any delegated lanes, the
-reason for the route, and an ETA. This is a visibility report, not a request
-for permission to use the selected model. Re-route autonomously when risk,
-ambiguity, tool access, evidence, or repeated failure changes the judgment,
-then report the material change.
+Execute routine work autonomously within the accepted scope. Do not deliver a
+route or ETA speech before acting. Communicate in plain human English rather
+than academic white papers. Re-route autonomously when risk, ambiguity, tool
+access, evidence, or repeated failure changes the judgment.
 
 Provider names and model identifiers are illustrative adapter data, never
 permanent protocol pins. Explicit owner exclusions and privacy constraints are
 hard routing inputs; price alone is not.
+
+## Project execution mode (Solo vs. Swarm)
+
+Read `Execution Mode` from `SCORECARD.md` when present (alongside any
+parent-workspace `COMPASS.md` working-style guidance), following **Base Camp**
+before **Open Lab** without process handcuffs. `Solo` is the default when
+`SCORECARD.md` or `Execution Mode` is absent, unrecognized, or ambiguous.
+
+- `Execution Mode: Solo` (default for everyday, personal, UI, and game apps):
+  one main accountable parent works directly with the owner. Background
+  bug-fix helpers run as described below. Run full multi-agent swarms only when
+  the owner explicitly asks (for example, "swarm this").
+- `Execution Mode: Swarm` (opt-in for research labs and large multi-module
+  engines): quick single-file fixes stay solo. Multi-part builds, audits, and
+  research fronts automatically fan out parallel multi-writer lanes on strictly
+  disjoint files, paired with blind independent cross-review, unless the owner
+  says "solo this".
+
+In both modes, when the parent spots a side bug, it must automatically
+delegate it to a background helper subagent to fix and verify on isolated files
+or isolated Git worktrees, without asking first and without derailing the main
+task. The fix stays within existing authority; if it needs an approval the
+parent does not hold, or the host cannot run helpers, report the bug instead of
+dropping it.
+
+When `Swarm` mode runs and the host environment provides an installed workspace
+swarm skill or local multi-vendor dispatcher, use it automatically to
+coordinate parallel disjoint writers and blind cross-review. Do not write
+hostnames, CLI paths, or subscription scripts into the repository.
+
+Protocol-managed work items under `.exocortex/scripts/orchestrate_work_item.py`
+continue to bind one registered guarded writer per work-item record.
+
+Neither mode adds authority. Helpers and lanes stay within the owner's
+instructions, exclusions, privacy constraints, and approval gates.
 
 ## Parent judgment
 
@@ -63,15 +97,18 @@ model.
 
 ## Delegation and review
 
-Keep one accountable parent and no delegate by default. Spawn a subagent only
-for a concrete bounded outcome that can improve elapsed time, expected cost,
-context quality, or independent review. Apply the same full routing judgment
+Honor the execution mode above. Delegate a concrete bounded outcome that can
+improve elapsed time, expected cost, context quality, or independent review.
+Apply the same full routing judgment
 to each subagent; a worker is not automatically assigned the cheapest tier.
 
 - The parent owns decomposition, authority interpretation, integration,
   verification, and the final answer.
-- Keep one registered guarded writer. Support and review lanes remain read-only
-  unless exact project authority grants otherwise.
+- Writer isolation is one rule for helpers and lanes alike. File ownership:
+  concurrent writers, the parent included, always hold strictly disjoint files,
+  even in separate worktrees. Checkout ownership: they may share a checkout
+  only while the parent alone changes Git state (index, branch, commits);
+  otherwise each writer gets its own isolated Git worktree.
 - Send compact evidence packets and explicit acceptance criteria rather than
   an entire conversation when sufficient.
 - Use one independent reviewer by default when risk requires review. Add a
@@ -83,9 +120,9 @@ to each subagent; a worker is not automatically assigned the cheapest tier.
 
 ## Cost and communication controls
 
-- Report route and ETA before substantial phases; do not ask for routine model
-  approval.
-- Report a material change in route, scope, risk, tools, or estimate.
+- Do not ask for routine model approval.
+- When a `Swarm` wave runs, include a concise 1-line agent-count receipt.
+- Report a material change in scope, risk, tools, or estimate.
 - Use the minimum useful number of parallel lanes, not a fixed agent count.
 - Do not repeat deterministic work already bound to the unchanged exact
   candidate.

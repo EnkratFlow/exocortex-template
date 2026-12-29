@@ -2,7 +2,7 @@
 
 Read `AI_START_HERE.md` before any other task instruction. It is the provider-neutral authority and delivery contract for this repository.
 
-Then read `.exocortex/AI_BOOTSTRAP.md` and `.exocortex/reference/MEMORY.md` in the order they specify.
+Then read `.exocortex/AI_BOOTSTRAP.md` and `.exocortex/reference/MEMORY.md` in the order they specify, followed by `SCORECARD.md` when present (and any parent-workspace `COMPASS.md` if one exists). Follow **Base Camp** before **Open Lab** without process handcuffs, honor `Execution Mode` (`Solo` default with automatic background bug-fix helpers on isolated files or worktrees; `Swarm` with parallel disjoint writers, blind review, and a 1-line agent-count receipt), and communicate in plain human English rather than academic white papers.
 
 For manual commands, `.exocortex/commands/<name>.json` is the sole command-flow behavior source. This file may point to that specification but cannot restate or override it; if they conflict, report the deviation and follow the JSON without combining instructions.
 

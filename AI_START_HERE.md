@@ -11,6 +11,10 @@ Read, in order:
 3. `.exocortex/reference/MEMORY.md` and the project files it requires.
 4. `.exocortex/control/DELIVERY_WORKFLOW.md`.
 5. `.exocortex/control/ORCHESTRATION.md`.
+6. `SCORECARD.md`, when present.
+7. Any parent-workspace `COMPASS.md`, if one exists above the repository root.
+   It is working-style guidance and never overrides repository authority or
+   `.exocortex/commands/<name>.json`.
 
 Then resolve live Git state and project-local authority. Generated context and prior chat are supporting evidence, never authority.
 
@@ -24,15 +28,16 @@ JSON without combining the conflicting instructions.
 
 ### Plain-English work contract
 
-Before any substantial phase, tell the owner in plain English:
+Execute autonomously within scope, without pre-work route or ETA speeches.
 
-- the outcome being worked toward;
-- the repository, exact scope, and important exclusions;
-- the expected elapsed time;
-- which checks will run and how long they normally take; and
-- the accountable parent plus any delegated lanes, why that route fits, and
-  any owner model constraint applied. Use one parent and no delegate by
-  default.
+- Follow **Base Camp** first: get the core job working cleanly and reliably
+  before drifting, even slightly, into premature complexity. Then **Open Lab**:
+  creative freedom to test ambitious ideas alongside a protected baseline.
+- Use `SCORECARD.md` as a compass, not process handcuffs. Check its prior
+  attempts so a failed idea is not repeated verbatim. Two misses never mean
+  quitting; try a fresh angle.
+- Communicate in plain human English rather than academic white papers.
+- When a `Swarm` wave runs, report a concise 1-line agent-count receipt.
 
 Translate internal labels when they matter. For example, call
 `tests/phase-b/run.sh` the **complete Exocortex safety suite** and put the
@@ -125,8 +130,19 @@ local evidence, not cryptographic proof of a person's identity.
 Use the lifecycle and acceptance gates in `.exocortex/control/DELIVERY_WORKFLOW.md`.
 
 - Use deterministic tools before model work.
-- Keep one accountable writer.
-- Keep support lanes read-only.
+- Honor `Execution Mode` from `SCORECARD.md`: `Solo` is the default and `Swarm`
+  is opt-in.
+- In both modes, you must automatically delegate each spotted side bug to a
+  background helper subagent to fix and verify on isolated files or isolated
+  Git worktrees, without asking first. Stay within existing authority; if the
+  fix needs an approval you do not hold, or the host cannot run helpers, report
+  the bug instead of dropping it.
+- In `Swarm` mode, parallel multi-writer lanes may work on strictly disjoint
+  files, with blind independent review.
+- Concurrent writers never overlap on files. Checkout sharing follows the
+  writer isolation rule in `.exocortex/control/ORCHESTRATION.md`.
+- Protocol-managed work items under section 3 still bind one registered guarded
+  writer per work-item record.
 - Validate the exact diff and required evidence after every bounded slice.
 - Do not call code Done before all applicable Human UAT, release, deployment, and hypercare gates pass.
 
@@ -137,14 +153,15 @@ Follow `.exocortex/control/ORCHESTRATION.md`.
 Use parent judgment to choose the correct model for the complete job while
 keeping the expected cost of a correct outcome in mind. Make the same judgment
 for every subagent; never assign a cheaper tier merely because a task was
-delegated. Routine model selection needs no human approval. Announce the route,
-reason, and ETA, then work within the accepted delivery scope.
+delegated. Routine model selection needs no human approval. Skip pre-work route
+and ETA speeches and work within the accepted delivery scope.
 
-Keep one accountable parent and no delegate by default. Delegate only a
-bounded, independently useful outcome expected to improve time, total cost,
-context quality, or review quality. Escalate on risk, ambiguity, tool mismatch,
-weak verification, or repeated failure, and return all results to the parent
-for integration and deterministic verification.
+Honor `Execution Mode` as described in section 4. Delegate a bounded,
+independently useful outcome expected to improve time, total cost, context
+quality, or review quality. Escalate on risk, ambiguity, tool mismatch, weak
+verification, or repeated failure, and return all results to the parent for
+integration and deterministic verification. When a `Swarm` wave runs, report a
+1-line agent-count receipt.
 
 No provider or named model is mandatory, and explicit owner model exclusions
 remain routing constraints.

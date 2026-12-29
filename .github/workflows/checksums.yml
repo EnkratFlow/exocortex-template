@@ -199,3 +199,5 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_memory_*.py'
           bash .exocortex/scripts/tests/test_event_tooling.sh
+      - name: Verify starter scorecard initialization
+        run: python3 -m unittest tests/test_init_project_windows.py tests/test_scorecard_init.py
