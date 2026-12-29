@@ -1,3 +1,18 @@
+# What's New in 4.1.0 - Project scorecards, Solo/Swarm execution, and lean orchestration
+
+- Add an optional `SCORECARD.md` as a project compass. Get the core job working
+  first (Base Camp), then experiment beside that protected baseline (Open Lab).
+- Choose how agents work. `Solo` is the default: one main agent, with background
+  helpers that fix spotted side bugs on isolated files or worktrees. `Swarm` is
+  opt-in: parallel writers on separate files, blind cross-review,
+  and a 1-line agent count.
+- Agents start routine work without a route or ETA speech and report in plain
+  English. They still stop and report when scope or risk changes materially or
+  a new check will take more than five minutes.
+
+This candidate does not prove publication or installation. Update existing
+projects only from the authenticated release.
+
 # What's New in 4.0.0 — Scoped memory and selected project updates
 
 - Keep task briefs, their exact revisions, and saved work context together.

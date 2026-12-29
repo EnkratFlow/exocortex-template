@@ -1,8 +1,11 @@
 # Exocortex 4.0 migration and acceptance
 
-**Candidate: Exocortex 4.0.0.** This release scope covers project/checkout discovery,
-scoped task briefs and saves, optional release awareness, and selected guarded
-updates. Candidate metadata is not a published release or consumer installation.
+**Candidate: Exocortex 4.1.0.** This release adds optional project scorecards,
+`Solo` (default) and `Swarm` (opt-in) execution modes, and leaner orchestration.
+It builds on the 4.0 scope of project/checkout discovery, scoped task briefs and
+saves, optional release awareness, and selected guarded updates, so the migration
+notes below still apply when upgrading from 3.x. Candidate metadata is not a
+published release or consumer installation.
 
 Semantic versioning calls for a major release when supported public behavior is
 incompatible. Adding `/help`, `/where` and optional release notices alone would fit

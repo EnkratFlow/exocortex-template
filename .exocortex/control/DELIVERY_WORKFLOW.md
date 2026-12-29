@@ -27,11 +27,30 @@ Classify every bounded item as one of:
 
 ## Plain-English work contract
 
-Before a substantial phase, state one short contract containing the intended
-outcome, repository, scope and exclusions, estimate, planned checks with their
-expected duration, and model routing. Use one accountable parent and no
-delegate by default. Internal IDs may follow as evidence, but they are never
-the explanation the owner must understand.
+Execute autonomously within scope, without pre-work route or ETA speeches.
+Follow **Base Camp** first (get the core job working cleanly and reliably before
+drifting, even slightly, into premature complexity), then **Open Lab** (creative
+freedom to test ambitious ideas alongside a protected baseline). Use
+`SCORECARD.md` when present (plus any parent-workspace `COMPASS.md` if one
+exists) as a compass rather than process handcuffs: check
+prior attempts so failed ideas are not repeated verbatim, and never quit merely
+because of two misses.
+
+Keep deterministic tools first and right-model-at-right-cost selection
+automatic 100% of the time. Honor `SCORECARD.md` `Execution Mode` (`Solo`
+default, `Swarm` opt-in) as a smart baseline leaning rather than rigid magic
+keywords: conversational planning and small or interactive work stay
+single-agent, while multi-part work with independent tracks scales out to
+parallel disjoint writers with blind review and a concise 1-line agent-count
+receipt when a wave runs. In both modes, spotted side bugs must go automatically to
+background bug-fix helpers on isolated files or worktrees, which fix and verify
+them within existing authority. If a fix needs an approval not held, or the
+host cannot run helpers, report the bug instead.
+
+Communicate in plain human English rather than academic white papers. Translate
+internal labels; for example, call `tests/phase-b/run.sh` the **complete
+Exocortex safety suite**. Internal IDs may follow as evidence, but they are
+never the explanation the owner must understand.
 
 Pause and report before continuing if:
 

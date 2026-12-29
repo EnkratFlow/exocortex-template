@@ -1,6 +1,6 @@
 # Exocortex release status
 
-Last updated: 2026-10-12
+Last updated: 2026-12-29
 
 This is the living, human-readable maintainer view of the public template. It
 is release-scoped, not a downstream project's status page, approval record,
@@ -8,21 +8,20 @@ release attestation, or replacement for exact test and Git evidence.
 
 ## Published baseline
 
-- The previous reviewed published baseline is `v3.3.14` at peeled commit
-  `1b35a4721f6e53727093b754a8d115c3cf99f964`.
-- The packaged candidate version is `4.0.0`. This tracked file does not prove a
+- The previous reviewed published baseline is `v4.0.0` at peeled commit
+  `acef3756a3504b17be9a6bc6202f400e997a5e29`.
+- The packaged candidate version is `4.1.0`. This tracked file does not prove a
   branch push, merge, annotated tag, immutable GitHub release, attested asset,
   installation, deployment, or template promotion.
 
 ## Candidate state
 
-Version 4.0.0 prepares scoped task memory, project/checkout discovery, optional
-release awareness, and explicitly selected guarded updates. Customized targets
-require separate review; declared exclusion policies remain checkout-local.
-GEPA and automatic deployment are outside this release. Historical events remain
-readable, but external readers and selected task context require migration review.
-The earlier implementation passed native Windows and Ubuntu verification; release
-metadata and any subsequent fixes require their own exact-candidate CI.
+Version 4.1.0 prepares optional project scorecards, `Solo` (default) and `Swarm`
+(opt-in) execution modes, and leaner orchestration on top of the 4.0 scoped task
+memory, project/checkout discovery, release awareness, and guarded updates.
+Customized targets require separate review; declared exclusion policies remain
+checkout-local. GEPA and automatic deployment are outside this release. This
+candidate requires its own exact-candidate CI.
 
 | Area | State | Current objective |
 | --- | --- | --- |
@@ -37,8 +36,9 @@ metadata and any subsequent fixes require their own exact-candidate CI.
 
 ## Operating decisions
 
-- One accountable parent owns integration and final evidence. Add a distinct
-  read-only reviewer for security-sensitive work, not as a delegate quota.
+- One accountable parent owns integration and final evidence. `Solo` is the
+  default execution mode and `Swarm` is opt-in. Add a distinct read-only
+  reviewer for security-sensitive work, not as a delegate quota.
 - Human-facing local approval covers the bounded outcome. Internal work items,
   reservations, one-time capabilities, checkpoints, evidence, handoffs, and
   writer release remain exact protocol mechanics rather than repeated prompts.
@@ -49,11 +49,11 @@ metadata and any subsequent fixes require their own exact-candidate CI.
 
 ## Publication gates and residual limitations
 
-Before version 4.0.0 may be used as a public installation or update source:
+Before version 4.1.0 may be used as a public installation or update source:
 
 1. Provision a separately installed, independently reviewed publication
    runtime outside the candidate root. Bind its executor-closure, checker,
-   Python, Git, and GitHub CLI SHA-256 digests; 4.0.0 cannot bootstrap trust
+   Python, Git, and GitHub CLI SHA-256 digests; 4.1.0 cannot bootstrap trust
    from its own new publisher or checker.
 2. Freeze one exact candidate and run the focused checks plus the complete
    Exocortex safety suite once.
@@ -107,7 +107,7 @@ unknown disclosure pattern exists.
 
 ## Local preparation boundary
 
-- The 4.0.0 metadata and integrity inventories are part of the candidate;
+- The 4.1.0 metadata and integrity inventories are part of the candidate;
   changing any candidate byte invalidates earlier evidence and requires a new
   exact-candidate verification and seal.
 - Complete safety evidence, independent review, and Human UAT must bind the

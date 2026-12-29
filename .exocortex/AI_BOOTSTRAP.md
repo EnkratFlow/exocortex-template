@@ -168,11 +168,11 @@ present.
   total correction cost all matter.
 - Apply the same judgment to every subagent. Do not default delegated work to a
   cheaper tier.
-- Keep one accountable guarded writer; other lanes are read-only by default.
+- For protocol-managed work items, keep one registered guarded writer per work-item record; for ordinary work, honor Execution Mode from SCORECARD.md (Solo default with automatic background bug-fix helpers on isolated files or worktrees; Swarm parallel disjoint writers with blind independent review).
 - Ask the human for one plain-language business decision, not separate
   approvals for internal work-item, registry, reservation, capability,
   checkpoint, evidence, handoff, or writer-release mechanics.
-- Announce route and ETA for visibility, not approval. Re-route when evidence,
+- Execute within scope without pre-work route or ETA speeches, and include a 1-line agent-count receipt when a Swarm wave runs. Re-route when evidence,
   risk, tool access, or repeated failure shows a different tier is better.
 - Never require a named provider or permanently start at the highest tier.
 

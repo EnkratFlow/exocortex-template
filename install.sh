@@ -199,6 +199,15 @@ if [ "$INSTALL_FAULT_AFTER" -gt 0 ] && [ "${EXOCORTEX_TEST_MODE:-0}" != "1" ]; t
     fail "test install fault injection requires EXOCORTEX_TEST_MODE=1"
 fi
 
+SCORECARD_FAULT="${EXOCORTEX_TEST_INIT_SCORECARD_FAULT:-}"
+if [ -n "$SCORECARD_FAULT" ]; then
+    [ "${EXOCORTEX_TEST_MODE:-0}" = 1 ] || fail "scorecard fault injection requires explicit test mode"
+    case "$SCORECARD_FAULT" in
+        write|file-fsync|directory-fsync) ;;
+        *) fail "unknown test-only scorecard fault" ;;
+    esac
+fi
+
 record_copy_and_maybe_fault() {
     COPY_COUNT=$((COPY_COUNT + 1))
     if [ "$INSTALL_FAULT_AFTER" -gt 0 ] && [ "$COPY_COUNT" -ge "$INSTALL_FAULT_AFTER" ]; then
@@ -832,6 +841,127 @@ ensure_data_stubs() {
     write_if_missing .exocortex/control/ROADMAP.md $'# Roadmap\n\n_No roadmap defined yet._'
     write_if_missing .exocortex/control/EXECUTOR_REGISTRY.json $'{\n  "schema_version": "public-v2",\n  "kind": "executor_registry",\n  "registry_version": 1,\n  "default_role": "read_only",\n  "executors": []\n}'
     write_if_missing .exocortex/control/EXTERNAL_SYNC_POLICY.json $'{\n  "schema_version": "public-v2",\n  "kind": "external_sync_policy",\n  "default": "deny",\n  "policy_version": 1,\n  "destinations": []\n}'
+    # Publish before the first installation marker so failures remain retryable.
+    if [ "$fresh_project_init" = true ] && [ ! -e SCORECARD.md ]; then
+        run_trusted_python - "$TARGET_ROOT/SCORECARD.md" "$PROJECT_NAME" "$SCORECARD_FAULT" <<'PYSCORE'
+import os
+from pathlib import Path
+import stat
+import sys
+import tempfile
+
+target = Path(sys.argv[1])
+# Keep raw bytes in the project marker. Escape invalid bytes only in Markdown.
+project_name = os.fsencode(sys.argv[2]).decode("utf-8", "backslashreplace")
+fault = sys.argv[3]
+scorecard = f"""# {project_name} - Project Scorecard
+
+**Execution Mode:** Solo
+<!-- Execution Mode is a smart baseline leaning, not rigid magic keywords (deterministic tools first and right-model-at-right-cost routing stay automatic 100% of the time so you never have to remind the AI about cost or model choice):
+  - Solo (default baseline for everyday, personal, UI, or game apps): lean single-agent for conversational planning and everyday work, with automatic background helper subagents fixing spotted side bugs on isolated files or worktrees. Scale out parallel lanes automatically once a multi-part plan has clear independent tracks or the owner asks in any natural phrasing (for example, "knock all these out", "throw bots at it", "run these in parallel").
+  - Swarm (opt-in baseline for research labs and large multi-module engines): stay conversational while shaping a plan and keep small or interactive fixes single-agent (including whenever the owner says "keep it simple" or "walk through this with me"), then automatically fan out parallel writers on strictly disjoint files (using isolated worktrees when concurrent lanes change Git state) with blind independent cross-review on multi-part builds and research fronts. External host-installed swarm runners may power parallel waves automatically when present on the machine.
+-->
+
+This page keeps humans and AI coding partners pointed at the real goal in plain English. Use it as a compass, not process handcuffs: build a solid baseline first, experiment freely once it works, record what missed so you never repeat the exact same dead end twice, and fix side bugs in the background without derailing the main job.
+
+## 1. Goal
+
+- **What this project does and who it helps:** _Write one or two plain-English sentences._
+- **What winning looks like right now:** _Describe the concrete outcome that matters most._
+
+## 2. Base Camp (Nail the Core First)
+
+Get the core job working cleanly, reliably, and straightforwardly before adding extra layers. Avoid drifting two degrees at a time into premature complexity.
+
+- [ ] Core workflow runs end to end and is verified
+- [ ] Essential safety, data, and error checks are in place
+
+## 3. Open Lab (Creative Freedom Once Base Camp Works)
+
+Once Base Camp is solid and protected, test ambitious ideas here to beat the baseline without muddying or slowing down Base Camp. Two misses never mean give up; log what happened and try a fresh angle.
+
+- **Active experiments:** _None yet - get Base Camp solid first._
+- **Tried and ruled out (do not repeat verbatim):** _None logged yet._
+
+## 4. Plain-English Project Buckets
+
+Group ideas and tasks under normal feature names that belong to this project, plus **Background Fixes** for side bugs spotted mid-task.
+
+| Bucket | What belongs here | Current status |
+| --- | --- | --- |
+| Core Product | Main user-facing workflow and reliability | Starting |
+| Background Fixes | Side bugs and cleanup handled by helper lanes on isolated files or worktrees | Ongoing |
+
+## 5. Key Metrics
+
+Track a few real numbers computed by code or tests (never guessed) that show whether changes actually improved the project.
+
+| Metric | Base Camp Baseline | Target | Current | How it is measured |
+| --- | --- | --- | --- | --- |
+| _Example: Primary workflow pass rate_ | _TBD_ | _100%_ | _TBD_ | _Automated check or test command_ |
+"""
+payload = scorecard.encode("utf-8")
+
+
+def inject(stage):
+    if fault == stage:
+        raise OSError(f"injected test-only scorecard {stage} failure")
+
+
+def unlink_owned(path, created):
+    try:
+        if os.path.samestat(os.lstat(path), created):
+            os.unlink(path)
+    except FileNotFoundError:
+        pass
+
+
+fd, temporary = tempfile.mkstemp(prefix=".SCORECARD.md.tmp.", dir=target.parent)
+published = False
+created = os.fstat(fd)
+try:
+    with os.fdopen(fd, "wb") as output:
+        if fault == "write":
+            output.write(payload[:1])
+            inject("write")
+        if output.write(payload) != len(payload):
+            raise OSError("short scorecard write")
+        output.flush()
+        if os.name != "nt":
+            os.fchmod(fd, 0o644)
+        inject("file-fsync")
+        os.fsync(fd)
+    staged = os.lstat(temporary)
+    if (not os.path.samestat(staged, created) or staged.st_nlink != 1
+            or not stat.S_ISREG(staged.st_mode)
+            or (os.name != "nt" and stat.S_IMODE(staged.st_mode) != 0o644)):
+        raise OSError("unsafe scorecard temporary file")
+    # Windows rename refuses an existing destination. POSIX rename replaces it.
+    if os.name == "nt":
+        os.rename(temporary, target)
+    else:
+        os.link(temporary, target, follow_symlinks=False)
+    published = True
+    if os.name != "nt":
+        os.unlink(temporary)
+    inject("directory-fsync")
+    if os.name != "nt":
+        directory = os.open(target.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    final = os.lstat(target)
+    if (not os.path.samestat(final, created) or final.st_nlink != 1
+            or final.st_mode != staged.st_mode or target.read_bytes() != payload):
+        raise OSError("published scorecard failed verification")
+except BaseException:
+    if published:
+        unlink_owned(target, created)
+    unlink_owned(temporary, created)
+    raise
+PYSCORE
+    fi
     write_if_missing .exocortex/.project-name "$PROJECT_NAME"
 }
 
@@ -927,6 +1057,7 @@ preflight_install_targets() {
     for rel in AI_START_HERE.md AGENTS.md CLAUDE.md .rules; do
         [ -f "$SOURCE_COPY/$rel" ] && preflight_add F "$rel"
     done
+    preflight_add F SCORECARD.md
     preflight_add F .cursorrules
     preflight_source_dir_targets "$SOURCE_COPY/.cursor" .cursor
     preflight_source_dir_targets "$SOURCE_COPY/.github/skills" .github/skills
@@ -968,6 +1099,10 @@ preflight_install_targets() {
     preflight_check_paths
 }
 
+fresh_project_init=false
+if [ ! -e .exocortex/.install-manifest ] && [ ! -e .exocortex/.version ] && [ ! -e .exocortex/.project-name ]; then
+    fresh_project_init=true
+fi
 preflight_install_targets
 echo "Installing Exocortex from pinned local source into: $TARGET_ROOT"
 safe_copy_dir "$SOURCE_COPY/.exocortex" .exocortex

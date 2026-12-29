@@ -242,7 +242,6 @@ require(
     "internal safety mechanics",
     "Plain-English work contract",
     "more than five minutes",
-    "one parent and no delegate by\n  default",
     "exactly one concise project-local completion event",
     "`/save` remains a manual command",
     "does not regenerate `SESSION_CONTEXT.md`",
@@ -254,7 +253,6 @@ require(
     "Human-facing approval envelopes",
     "not each require a new human approval",
     "Plain-English work contract",
-    "one accountable parent and no\ndelegate by default",
     "expected to take more than five minutes",
     "exactly one\n    concise project-local completion event",
     "task completion fails unless every criterion still carries that exact Human-UAT transition marker and evidence",
@@ -277,10 +275,87 @@ require(
     "expected cost of a correct\noutcome",
     "Routine model selection is not a human approval gate",
     "same full routing judgment\nto each subagent",
-    "one accountable parent and no delegate by default",
     "second only for a genuinely separate named discipline",
     "nothing here expires",
 )
+
+# Solo/Swarm execution contract shared by the entry, control, and adapter docs.
+for execution_doc in (
+    "AI_START_HERE.md",
+    ".exocortex/control/ORCHESTRATION.md",
+    ".exocortex/control/DELIVERY_WORKFLOW.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".rules",
+):
+    require_compact(
+        execution_doc,
+        "SCORECARD.md",
+        "COMPASS.md",
+        "Base Camp",
+        "Open Lab",
+        "Execution Mode",
+        "Solo",
+        "Swarm",
+        "1-line agent-count receipt",
+    )
+    forbid(
+        execution_doc,
+        r"one\s+(?:accountable\s+)?parent\s+and\s+no\s+delegate\s+by\s+default",
+        r"Report\s+route\s+and\s+ETA\s+before\s+substantial\s+phases",
+        r"announce\s+the\s+parent,\s+any\s+delegated\s+lanes,\s+the\s+reason\s+for\s+the\s+route,\s+and\s+an\s+ETA",
+    )
+require_compact(
+    "AI_START_HERE.md",
+    "you must automatically delegate each spotted side bug to a background helper subagent to fix and verify on isolated files or isolated Git worktrees",
+    "Stay within existing authority",
+    "strictly disjoint files, with blind independent review",
+    "Concurrent writers never overlap on files",
+    "one registered guarded writer per work-item record",
+)
+require_compact(
+    ".exocortex/control/ORCHESTRATION.md",
+    "it must automatically delegate it to a background helper subagent to fix and verify on isolated files or isolated Git worktrees",
+    "The fix stays within existing authority",
+    "strictly disjoint files, paired with blind independent cross-review",
+    "always hold strictly disjoint files, even in separate worktrees",
+    "share a checkout only while the parent alone changes Git state",
+    "one registered guarded writer per work-item record",
+)
+require_compact(
+    ".exocortex/control/DELIVERY_WORKFLOW.md",
+    "spotted side bugs must go automatically to background bug-fix helpers on isolated files or worktrees",
+    "within existing authority",
+    "disjoint writers with blind review",
+)
+for adapter in ("AGENTS.md", "CLAUDE.md", ".rules"):
+    require_compact(
+        adapter,
+        "automatic background bug-fix helpers on isolated files or worktrees",
+        "parallel disjoint writers, blind review",
+        "Ordinary project work" if adapter != ".rules" else "ordinary project work",
+    )
+require_compact(
+    ".exocortex/control/ORCHESTRATION.md",
+    "`Solo` is the default when `SCORECARD.md` or `Execution Mode` is absent, unrecognized, or ambiguous.",
+    "automatic 100% of the time",
+    "smart baseline leaning rather than rigid magic keywords",
+)
+require_compact(
+    "AI_START_HERE.md",
+    "automatic 100% of the time",
+    "smart baseline leaning rather than rigid magic keywords",
+)
+require(
+    "init-project.sh",
+    "smart baseline leaning, not rigid magic keywords",
+    "automatic 100% of the time",
+)
+require_compact(
+    ".exocortex/commands/orchestrate.json",
+    "Honor Execution Mode from SCORECARD.md as defined in ORCHESTRATION.md",
+)
+require("init-project.sh", "Execution Mode:", "Base Camp")
 require(
     ".exocortex/docs/UPGRADE_MANIFEST.md",
     "Preserve reviewed source executable bits",
